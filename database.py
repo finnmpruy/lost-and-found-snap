@@ -195,7 +195,7 @@ def get_all_laporan(
     if jenis == "Hilang":
         query += " AND TRIM(LOWER(jenis_laporan)) IN ('hilang', 'kehilangan') AND status_barang != 'Selesai'"
     elif jenis == "Ditemukan":
-        query += " AND (TRIM(LOWER(jenis_laporan)) = 'ditemukan' OR status_barang = 'Selesai')"
+        query += """ AND (TRIM(LOWER(jenis_laporan)) IN ('ditemukan', 'menemukan') OR status_barang = 'Selesai')"""
 
     if hide_expired_selesai:
         query += """

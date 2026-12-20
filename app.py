@@ -3,6 +3,19 @@ import streamlit as st
 import pandas as pd
 from PIL import Image, ImageOps
 import extra_streamlit_components as stx
+import types
+
+# Implement all unimplemented abstract methods for class stx if any
+if hasattr(stx, '__abstractmethods__'):
+    for method_name in getattr(stx, '__abstractmethods__', set()):
+        if not hasattr(stx, method_name):
+            def make_impl(name):
+                def impl(*args, **kwargs):
+                    # Provide a useful implementation or a stub
+                    st.warning(f"Called abstract method '{name}' of stx. No implementation provided.")
+                    return None
+                return impl
+            setattr(stx, method_name, make_impl(method_name))
 from streamlit_cropper import st_cropper
 from datetime import datetime, timedelta
 from database import (
